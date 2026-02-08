@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;height:100vh;font-family:'Segoe UI',sans-serif;overflow:hidden;}
+
+/* ---------- SCREEN 1 ---------- */
+#screen1{position:absolute;width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#000000,#1a001f);}
+#mainImage{max-width:90%;max-height:90%;border-radius:18px;box-shadow:0 0 35px rgba(255,105,180,0.6);z-index:2;}
+.hearts{position:fixed;width:100%;height:100%;top:0;left:0;overflow:hidden;z-index:0;}
+.heart{position:absolute;bottom:-40px;font-size:22px;animation:floatUp linear infinite;opacity:0.8;}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:0;}20%{opacity:1;}100%{transform:translateY(-110vh) scale(1.6);opacity:0;}}
+
+#popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.7);backdrop-filter:blur(18px);background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:30px 28px;border-radius:24px;text-align:center;display:none;color:#000;z-index:5;box-shadow:0 0 25px rgba(255,20,147,0.4);animation:pop 0.6s forwards;}
+@keyframes pop{to{transform:translate(-50%,-50%) scale(1);}}
+
+.switch{width:100px;height:50px;background:linear-gradient(145deg,#444,#222);border-radius:40px;position:relative;cursor:pointer;margin:auto;}
+.knob{width:42px;height:42px;background:#fff;border-radius:50%;position:absolute;top:4px;left:4px;transition:0.35s;}
+.switch.active .knob{left:54px;}
+
+/* ---------- SCREEN 2 ---------- */
+#screen2{display:none;position:absolute;width:100%;height:100%;background:url("https://i.postimg.cc/nrr3MwBy/google-search-bar-classic-search-window-google-search-bar-template-main-search-system-page-google-br.webp") no-repeat center/cover;}
+.searchBox{position:absolute;top:38%;left:50%;transform:translateX(-50%);width:520px;}
+.searchBox input{width:100%;padding:14px 20px;border-radius:30px;border:1px solid #dcdcdc;font-size:18px;}
+
+#errorMsg{position:absolute;top:48%;left:50%;transform:translateX(-50%);background:#ffe6e6;color:#b30000;padding:10px 16px;border-radius:12px;font-size:16px;display:none;}
+.wrong{border:2px solid red !important;background:#fff5f5;}
+
+.circleBox{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;background:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;font-size:22px;font-weight:bold;}
+#okBtn{margin-top:18px;padding:8px 20px;border:none;border-radius:20px;background:#ff4d6d;color:white;display:none;}
+
+#copyBox{display:none;position:absolute;top:70%;left:50%;transform:translateX(-50%);background:white;padding:10px 14px;border-radius:14px;}
+#copyText{border:none;outline:none;font-size:16px;width:260px;}
+#copyBtn{margin-left:8px;padding:6px 12px;border:none;border-radius:10px;background:#ff4d6d;color:white;}
+
+.buttons{position:absolute;top:82%;left:50%;transform:translateX(-50%);display:flex;gap:25px;}
+button{padding:12px 28px;border:none;border-radius:25px;}
+.yes{background:#ff4d6d;color:white;}
+.no{background:#ddd;}
+
+.popupImg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;z-index:10;}
+.popupImg img{width:340px;border-radius:18px;}
+
+/* ---------- SCREEN 3 ---------- */
+#screen3{display:none;position:absolute;width:100%;height:100%;background:black;justify-content:center;align-items:center;flex-direction:column;overflow:hidden;}
+#loveImg{max-width:88%;max-height:78%;border-radius:16px;z-index:2;}
+
+.star{position:absolute;color:#fff;animation:twinkle 2s infinite ease-in-out;opacity:0;}
+@keyframes twinkle{0%{opacity:0;transform:scale(0.6);}50%{opacity:1;transform:scale(1.2);}100%{opacity:0;transform:scale(0.6);}}
+
+#afterPopup{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:white;padding:14px 22px;border-radius:18px;display:none;text-align:center;z-index:4;}
+#heartBtn{display:none;position:absolute;bottom:25px;font-size:26px;background:#ff4d6d;color:white;border:none;padding:14px 28px;border-radius:50px;cursor:pointer;z-index:3;}
+
+/* ---------- SCREEN 4 ---------- */
+#screen4{display:none;position:absolute;width:100%;height:100%;background:#000;justify-content:center;align-items:center;flex-direction:column;overflow:hidden;}
+#finalImg{max-width:92%;max-height:85%;border-radius:18px;box-shadow:0 0 40px rgba(255,105,180,0.7);z-index:5;}
+
+.finalEmoji{position:absolute;bottom:-40px;font-size:22px;animation:floatFinal linear infinite;opacity:.9;}
+@keyframes floatFinal{0%{transform:translateY(0) scale(1);opacity:0;}20%{opacity:1;}100%{transform:translateY(-110vh) scale(1.6);opacity:0;}}
+
+#proposalBox{position:absolute;bottom:60px;display:flex;gap:30px;z-index:10;}
+.pYes,.pNo{padding:12px 26px;font-size:18px;border:none;border-radius:30px;cursor:pointer;}
+.pYes{background:#ff4d6d;color:white;}
+.pNo{background:#ddd;}
+
+#noFinalPop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;z-index:999;}
+#noFinalPop img{width:260px;border-radius:16px;}
+
+#passwordPopup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:none;justify-content:center;align-items:center;z-index:1000;}
+.passCard{background:white;padding:30px;border-radius:18px;text-align:center;width:280px;}
+.passCard input{width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #ccc;font-size:16px;}
+.passCard button{margin-top:12px;padding:10px 18px;border:none;border-radius:10px;background:#ff4d6d;color:white;}
+#passErr{color:red;display:none;font-size:14px;}
+
+/* ---------- SCREEN 5 (RATING PAGE ADDED) ---------- */
+#screen5{
+display:none;
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#000000,#1a001f);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+z-index:2000;
+}
+h1{margin-bottom:40px;font-weight:500;letter-spacing:2px;}
+.rating{display:flex;gap:18px;font-size:48px;cursor:pointer;}
+.starR{transition:.2s;}
+.starR:hover{transform:scale(1.25);color:#ffd700;}
+#emojiPop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:80px;display:none;z-index:5;}
+#finalMsg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:black;padding:28px 30px;border-radius:18px;text-align:center;font-size:20px;width:280px;display:none;}
+</style>
+
+</head>
+
+<body>
+
+<div id="screen1">
+<div class="hearts" id="hearts"></div>
+<img id="mainImage" src="https://i.postimg.cc/pVhNmbpw/YYIYI.png">
+<div id="popup">
+<p>hehehehehe LOL sorry babu mai toh mazak kr rha tha meri devi mai aapko order thori dunga mwahhhhh 💛</p>
+<div class="switch" onclick="goNext(this)"><div class="knob"></div></div>
+</div>
+</div>
+
+<div id="screen2">
+<div class="searchBox">
+<input id="searchInput" type="text" placeholder="Search Google or type a URL">
+</div>
+<div id="errorMsg">No results found… maybe try copying the hint 💭</div>
+
+<div class="circleBox" id="circleText">
+<span id="msgText">but first you want to know why i want you to be my valentine ?</span>
+<button id="okBtn" onclick="closeCircle()">OK</button>
+</div>
+
+<div id="copyBox">
+<input id="copyText" value="why he wants you to be her valentine" readonly>
+<button id="copyBtn" onclick="copyText()">COPY</button>
+</div>
+
+<div class="buttons" id="btns">
+<button class="yes" onclick="yesClicked()">YES 💖</button>
+<button class="no" onclick="noClicked()">NO 😒</button>
+</div>
+
+<div class="popupImg" id="noPopup">
+<img src="https://i.postimg.cc/XJcR9hZq/image.png">
+</div>
+</div>
+
+<div id="screen3">
+<img id="loveImg" src="https://i.postimg.cc/HnxD9z15/dguyedhdhk.png">
+<button id="heartBtn" onclick="openNext()">❤️ OK</button>
+<div id="afterPopup">
+the song i want to dedicate you from my heart <br>
+khaskar iska second para sunna mera fav hai 💗
+</div>
+</div>
+
+<div id="screen4">
+<div id="finalHearts"></div>
+<img id="finalImg" src="https://i.postimg.cc/XvhSVFRL/i-love-youuuu-khushi-sharma.png">
+
+<div id="proposalBox">
+<button class="pYes" onclick="openPassword()">YES 💖</button>
+<button class="pNo" onclick="noFinal()">NO 🙈</button>
+</div>
+
+<div id="noFinalPop">
+<img src="https://i.postimg.cc/hj4TMzyt/HHHHGJGJKLl.png">
+</div>
+
+<div id="passwordPopup">
+<div class="passCard">
+<h3>WHAT ARE THOSE THREE MAGICAL WORDS HEHEHE</h3>
+<input id="lovePass" placeholder="Type here...">
+<button onclick="checkLove()">Unlock ❤️</button>
+<p id="passErr">Hint: you already saw it 😌</p>
+</div>
+</div>
+</div>
+
+<!-- ⭐ RATING SCREEN -->
+
+<div id="screen5">
+<h1>Rate your experience ⭐</h1>
+<div class="rating">
+<span class="starR" onclick="rate(1)">★</span>
+<span class="starR" onclick="rate(2)">★</span>
+<span class="starR" onclick="rate(3)">★</span>
+<span class="starR" onclick="rate(4)">★</span>
+<span class="starR" onclick="rate(5)">★</span>
+</div>
+<div id="emojiPop"></div>
+<div id="finalMsg">
+I LOVE YOU TOO MY BABY ❤️<br><br>
+Mai call pe hi hu…<br>
+Aap bata sakte ho aapko kaisa lag rha hai 💗
+</div>
+</div>
+
+<script>
+setTimeout(()=>{document.getElementById("popup").style.display="block";},2000);
+
+function goNext(el){
+el.classList.add("active");
+setTimeout(()=>{screen1.style.display="none";screen2.style.display="block";},700);
+}
+
+const heartsContainer=document.getElementById("hearts");
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML=["💛","💖","💗","💝"][Math.floor(Math.random()*4)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(18+Math.random()*30)+"px";
+heart.style.animationDuration=(4+Math.random()*6)+"s";
+heartsContainer.appendChild(heart);
+setTimeout(()=>heart.remove(),10000);
+},300);
+
+function yesClicked(){msgText.innerHTML="search why he wants you to be her valentine 💕";okBtn.style.display="inline-block";btns.style.display="none";}
+function closeCircle(){circleText.style.display="none";copyBox.style.display="block";searchInput.focus();}
+
+/* copy fix */
+function copyText(){navigator.clipboard.writeText(copyText.value||document.getElementById("copyText").value);}
+
+function noClicked(){noPopup.style.display="block";setTimeout(()=>noPopup.style.display="none",1000);}
+
+const correctText="why he wants you to be her valentine";
+searchInput.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+if(searchInput.value.trim().toLowerCase()===correctText){
+screen2.style.display="none";screen3.style.display="flex";
+for(let i=0;i<35;i++){let s=document.createElement("div");s.className="star";s.innerHTML="✨";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";s.style.fontSize=(10+Math.random()*20)+"px";screen3.appendChild(s);}
+setTimeout(()=>heartBtn.style.display="block",16000);
+}else{errorMsg.style.display="block";searchInput.value="";setTimeout(()=>errorMsg.style.display="none",2000);}
+}
+});
+
+function openNext(){
+afterPopup.style.display="block";
+setTimeout(()=>{
+afterPopup.style.display="none";
+screen3.style.display="none";
+screen4.style.display="flex";
+const emojis=["⭐","💛","💖","💗","💝"];
+setInterval(()=>{
+let e=document.createElement("div");
+e.className="finalEmoji";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(18+Math.random()*30)+"px";
+e.style.animationDuration=(4+Math.random()*6)+"s";
+finalHearts.appendChild(e);
+setTimeout(()=>e.remove(),10000);
+},250);
+},3500);
+}
+
+function noFinal(){noFinalPop.style.display="block";setTimeout(()=>noFinalPop.style.display="none",2000);}
+function openPassword(){passwordPopup.style.display="flex";lovePass.focus();}
+
+/* PASSWORD -> OPEN RATING PAGE */
+function checkLove(){
+if(lovePass.value.trim().toLowerCase()==="i love you"){
+screen4.style.display="none";
+screen5.style.display="flex";
+}else{passErr.style.display="block";}
+}
+
+/* rating logic */
+function rate(num){
+if(num<=3){emojiPop.innerHTML="😡";emojiPop.style.display="block";setTimeout(()=>emojiPop.style.display="none",1000);}
+else if(num==4){emojiPop.innerHTML="😢";emojiPop.style.display="block";setTimeout(()=>emojiPop.style.display="none",1000);}
+else{finalMsg.style.display="block";}
+}
+</script>
+
+</body>
+</html>
